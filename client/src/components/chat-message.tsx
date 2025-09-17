@@ -13,11 +13,11 @@ interface ChatMessageProps {
 const getMessageIcon = (messageType: FeatureMode) => {
   switch (messageType) {
     case "topics":
-      return <BookOpen className="h-3 w-3" />
+      return <BookOpen className="h-3 w-3 text-orange-500" />
     case "qa":
-      return <Brain className="h-3 w-3" />
+      return <Brain className="h-3 w-3 text-blue-500" />
     case "study_plan":
-      return <Calendar className="h-3 w-3" />
+      return <Calendar className="h-3 w-3 text-green-500" />
     default:
       return null
   }
@@ -58,7 +58,12 @@ export function ChatMessage({ message, className }: ChatMessageProps) {
 
       <div className={cn("flex flex-col gap-1", isUser && "items-end")}>
         {message.messageType !== "general" && (
-          <Badge variant="secondary" className="w-fit text-xs">
+          <Badge variant="secondary" className={cn(
+            "w-fit text-xs border",
+            message.messageType === "topics" && "bg-orange-500/10 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800",
+            message.messageType === "qa" && "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800",
+            message.messageType === "study_plan" && "bg-green-500/10 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800"
+          )}>
             {getMessageIcon(message.messageType as FeatureMode)}
             <span className="ml-1">{getMessageTypeLabel(message.messageType as FeatureMode)}</span>
           </Badge>
@@ -78,19 +83,19 @@ export function ChatMessage({ message, className }: ChatMessageProps) {
                 <div className="text-xs opacity-70">
                   {(() => {
                     const meta = message.metadata as Record<string, unknown>
-                    return (
-                      <>
-                        {'className' in meta && meta.className && (
-                          <span>Class: {String(meta.className)}</span>
-                        )}
-                        {'subjectName' in meta && meta.subjectName && (
-                          <span className="ml-2">Subject: {String(meta.subjectName)}</span>
-                        )}
-                        {'chapterName' in meta && meta.chapterName && (
-                          <span className="ml-2">Chapter: {String(meta.chapterName)}</span>
-                        )}
-                      </>
-                    )
+                    const parts: string[] = []
+                    
+                    if ('className' in meta && meta.className) {
+                      parts.push(`Class: ${String(meta.className)}`)
+                    }
+                    if ('subjectName' in meta && meta.subjectName) {
+                      parts.push(`Subject: ${String(meta.subjectName)}`)
+                    }
+                    if ('chapterName' in meta && meta.chapterName) {
+                      parts.push(`Chapter: ${String(meta.chapterName)}`)
+                    }
+                    
+                    return parts.join(' • ')
                   })()}
                 </div>
               </div>

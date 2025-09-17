@@ -15,7 +15,8 @@ const academicClasses: AcademicClass[] = [
         chapters: [
           { id: "ch1", name: "Rational Numbers", description: "Introduction to rational numbers and their properties" },
           { id: "ch2", name: "Linear Equations", description: "Solving linear equations in one variable" },
-          { id: "ch3", name: "Quadrilaterals", description: "Properties and theorems of quadrilaterals" }
+          { id: "ch3", name: "Quadrilaterals", description: "Properties and theorems of quadrilaterals" },
+          { id: "ch4", name: "Data Handling", description: "Organizing and representing data" }
         ]
       },
       {
@@ -23,7 +24,10 @@ const academicClasses: AcademicClass[] = [
         name: "Science",
         chapters: [
           { id: "ch1", name: "Crop Production", description: "Modern farming techniques and crop management" },
-          { id: "ch2", name: "Microorganisms", description: "Useful and harmful microorganisms" }
+          { id: "ch2", name: "Microorganisms", description: "Useful and harmful microorganisms" },
+          { id: "ch3", name: "Synthetic Fibres", description: "Types and properties of synthetic fibres" },
+          { id: "ch4", name: "Materials", description: "Metals, non-metals and their uses" },
+          { id: "ch5", name: "Coal and Petroleum", description: "Formation and uses of fossil fuels" }
         ]
       }
     ]
@@ -39,7 +43,8 @@ const academicClasses: AcademicClass[] = [
         chapters: [
           { id: "ch1", name: "Number Systems", description: "Real numbers and their decimal expansions" },
           { id: "ch2", name: "Polynomials", description: "Introduction to polynomials and algebraic identities" },
-          { id: "ch3", name: "Coordinate Geometry", description: "Cartesian plane and plotting points" }
+          { id: "ch3", name: "Coordinate Geometry", description: "Cartesian plane and plotting points" },
+          { id: "ch4", name: "Linear Equations", description: "Equations in two variables" }
         ]
       },
       {
@@ -47,7 +52,10 @@ const academicClasses: AcademicClass[] = [
         name: "Science",
         chapters: [
           { id: "ch1", name: "Matter in Our Surroundings", description: "States of matter and particle nature" },
-          { id: "ch2", name: "Is Matter Pure?", description: "Mixtures, compounds, and elements" }
+          { id: "ch2", name: "Is Matter Pure?", description: "Mixtures, compounds, and elements" },
+          { id: "ch3", name: "Atoms and Molecules", description: "Basic structure of matter" },
+          { id: "ch4", name: "Structure of Atom", description: "Atomic structure and electron arrangement" },
+          { id: "ch5", name: "Fundamental Unit of Life", description: "Cell structure and functions" }
         ]
       }
     ]
@@ -83,7 +91,19 @@ const academicClasses: AcademicClass[] = [
         chapters: [
           { id: "ch1", name: "Real Numbers", description: "Euclid's division lemma and fundamental theorem of arithmetic" },
           { id: "ch2", name: "Polynomials", description: "Relationship between zeros and coefficients" },
-          { id: "ch3", name: "Pair of Linear Equations", description: "Solving systems of linear equations" }
+          { id: "ch3", name: "Pair of Linear Equations", description: "Solving systems of linear equations" },
+          { id: "ch4", name: "Quadratic Equations", description: "Solutions of quadratic equations" }
+        ]
+      },
+      {
+        id: "science",
+        name: "Science",
+        chapters: [
+          { id: "ch1", name: "Chemical Reactions", description: "Types and balancing of chemical reactions" },
+          { id: "ch2", name: "Acids, Bases and Salts", description: "Properties and reactions" },
+          { id: "ch3", name: "Metals and Non-metals", description: "Physical and chemical properties" },
+          { id: "ch4", name: "Carbon Compounds", description: "Organic chemistry basics" },
+          { id: "ch5", name: "Life Processes", description: "Life processes in living organisms" }
         ]
       }
     ]
@@ -107,7 +127,17 @@ const academicClasses: AcademicClass[] = [
         name: "Chemistry",
         chapters: [
           { id: "ch1", name: "Some Basic Concepts", description: "Atomic and molecular masses, mole concept" },
-          { id: "ch2", name: "Structure of Atom", description: "Bohr model and quantum numbers" }
+          { id: "ch2", name: "Structure of Atom", description: "Bohr model and quantum numbers" },
+          { id: "ch3", name: "Classification of Elements", description: "Periodic table and periodicity" }
+        ]
+      },
+      {
+        id: "biology",
+        name: "Biology",
+        chapters: [
+          { id: "ch1", name: "Diversity in Living World", description: "Classification of living organisms" },
+          { id: "ch2", name: "Structural Organization", description: "Cell structure and biomolecules" },
+          { id: "ch3", name: "Cell Structure and Function", description: "Cell cycle and cell division" }
         ]
       }
     ]
