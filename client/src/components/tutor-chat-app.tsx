@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
-import { AppSidebar } from "./app-sidebar"
+import { AppSidebar } from "@/components/app-sidebar"
 import { ChatInterface } from "./chat-interface"
 import { ThemeToggle } from "./theme-toggle"
 import { Button } from "@/components/ui/button"

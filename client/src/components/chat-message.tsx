@@ -78,28 +78,28 @@ export function ChatMessage({ message, className }: ChatMessageProps) {
               {message.content}
             </div>
             
-            {message.metadata && typeof message.metadata === 'object' && (
-              <div className="mt-2 pt-2 border-t border-border/50">
-                <div className="text-xs opacity-70">
-                  {(() => {
-                    const meta = message.metadata as Record<string, unknown>
-                    const parts: string[] = []
-                    
-                    if ('className' in meta && meta.className) {
-                      parts.push(`Class: ${String(meta.className)}`)
-                    }
-                    if ('subjectName' in meta && meta.subjectName) {
-                      parts.push(`Subject: ${String(meta.subjectName)}`)
-                    }
-                    if ('chapterName' in meta && meta.chapterName) {
-                      parts.push(`Chapter: ${String(meta.chapterName)}`)
-                    }
-                    
-                    return parts.join(' • ')
-                  })()}
+            {message.metadata && typeof message.metadata === 'object' && (() => {
+              const meta = message.metadata as Record<string, unknown>
+              const parts: string[] = []
+              
+              if ('className' in meta && meta.className) {
+                parts.push(`Class: ${String(meta.className)}`)
+              }
+              if ('subjectName' in meta && meta.subjectName) {
+                parts.push(`Subject: ${String(meta.subjectName)}`)
+              }
+              if ('chapterName' in meta && meta.chapterName) {
+                parts.push(`Chapter: ${String(meta.chapterName)}`)
+              }
+              
+              return parts.length > 0 ? (
+                <div className="mt-2 pt-2 border-t border-border/50">
+                  <div className="text-xs opacity-70">
+                    {parts.join(' • ')}
+                  </div>
                 </div>
-              </div>
-            )}
+              ) : null
+            })()}
           </CardContent>
         </Card>
         
