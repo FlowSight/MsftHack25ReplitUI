@@ -5,6 +5,8 @@ import { ChatInterface } from "./chat-interface"
 import { ThemeToggle } from "./theme-toggle"
 import { Button } from "@/components/ui/button"
 import { RotateCcw, Sparkles, Zap } from "lucide-react"
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
+import { apiRequest } from "@/lib/queryClient"
 import type { ChatMessage, ChatSession, AcademicClass, FeatureMode } from "@shared/schema"
 
 interface TutorChatAppProps {
@@ -12,19 +14,43 @@ interface TutorChatAppProps {
 }
 
 export function TutorChatApp({ classes }: TutorChatAppProps) {
-  const [messages, setMessages] = useState<ChatMessage[]>([])
+  const [sessionId] = useState(() => `session-${Date.now()}`)
   const [session, setSession] = useState<ChatSession>({
+    id: sessionId,
     currentMode: "topics"
   })
-  const [isLoading, setIsLoading] = useState(false)
+  
+  const queryClient = useQueryClient()
+
+  // Query for chat messages
+  const { data: messages = [], isLoading: isLoadingMessages } = useQuery({
+    queryKey: ['/api/chat', sessionId, 'messages'],
+    enabled: !!sessionId,
+  })
+
+  // Mutation for sending messages
+  const sendMessageMutation = useMutation({
+    mutationFn: async (messageData: any) => {
+      return apiRequest(`/api/chat/${sessionId}/messages`, {
+        method: 'POST',
+        body: JSON.stringify(messageData),
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      })
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/chat', sessionId, 'messages'] })
+    },
+  })
 
   const handleSelectionChange = (updates: Partial<ChatSession>) => {
-    console.log("Session updated:", updates) // TODO: remove mock functionality
+    console.log("Session updated:", updates)
     setSession(prev => ({ ...prev, ...updates }))
   }
 
   const handleModeChange = (mode: FeatureMode) => {
-    console.log("Mode changed to:", mode) // TODO: remove mock functionality
+    console.log("Mode changed to:", mode)
     setSession(prev => ({ ...prev, currentMode: mode }))
   }
 
@@ -33,60 +59,48 @@ export function TutorChatApp({ classes }: TutorChatAppProps) {
       return
     }
 
-    // Create user message
-    const userMessage: ChatMessage = {
-      id: `user-${Date.now()}`,
-      sessionId: "current",
-      sender: "user",
+    const messageData = {
       content,
+      sender: "user",
       messageType: session.currentMode,
       metadata: {
         className: classes.find(c => c.id === session.selectedClass)?.name,
         subjectName: classes.find(c => c.id === session.selectedClass)?.subjects.find(s => s.id === session.selectedSubject)?.name,
         chapterName: classes.find(c => c.id === session.selectedClass)?.subjects.find(s => s.id === session.selectedSubject)?.chapters.find(ch => ch.id === session.selectedChapter)?.name
-      },
-      timestamp: new Date()
+      }
     }
 
-    setMessages(prev => [...prev, userMessage])
-    setIsLoading(true)
-
-    // Simulate AI response - TODO: remove mock functionality and integrate with real backend
-    setTimeout(() => {
-      const mockResponses = {
-        topics: "Here are the most important topics for this chapter, ranked by importance:\\n\\n1. **Core Concept A** - Fundamental understanding required\\n2. **Key Process B** - Essential for problem-solving\\n3. **Important Formula C** - Used in calculations\\n4. **Critical Theory D** - Foundation for advanced topics\\n5. **Practical Application E** - Real-world relevance",
-        qa: "Great question! Let me explain this concept in detail:\\n\\n**Core Explanation:**\\nThe concept you're asking about involves several key components that work together...\\n\\n**Key Points:**\\n• Point 1: Foundation principle\\n• Point 2: How it works\\n• Point 3: Why it matters\\n\\n**Example:**\\nImagine this scenario that demonstrates the concept in action...",
-        study_plan: "Here's a personalized study plan for mastering this chapter:\\n\\n**Week 1: Foundation Building**\\n• Day 1-2: Read chapter overview and key concepts\\n• Day 3-4: Practice basic problems\\n• Day 5: Review and self-assessment\\n\\n**Week 2: Deep Dive & Practice**\\n• Day 1-2: Advanced topics and applications\\n• Day 3-4: Solve complex problems\\n• Day 5: Mock test and final review\\n\\n**Daily Tips:**\\n- Spend 30-45 minutes per session\\n- Take notes on key formulas\\n- Practice explaining concepts out loud"
-      }
-
-      const agentMessage: ChatMessage = {
-        id: `agent-${Date.now()}`,
-        sessionId: "current", 
-        sender: "agent",
-        content: mockResponses[session.currentMode],
-        messageType: session.currentMode,
-        metadata: userMessage.metadata,
-        timestamp: new Date()
-      }
-
-      setMessages(prev => [...prev, agentMessage])
-      setIsLoading(false)
-    }, 1500 + Math.random() * 1000) // Realistic response time
+    sendMessageMutation.mutate(messageData)
   }
 
-  const handleNewChat = () => {
-    console.log("Starting new chat") // TODO: remove mock functionality
-    setMessages([])
+  const handleResetChat = () => {
+    // Reset by creating a new session ID
+    window.location.reload()
   }
 
-  const sidebarStyle = {
-    "--sidebar-width": "24rem", // 384px for better content
-    "--sidebar-width-icon": "4rem",
+  const getClassName = (classId?: string) => {
+    return classes.find(c => c.id === classId)?.name
+  }
+
+  const getSubjectName = (subjectId?: string) => {
+    if (!session.selectedClass || !subjectId) return undefined
+    return classes.find(c => c.id === session.selectedClass)?.subjects.find(s => s.id === subjectId)?.name
+  }
+
+  const getChapterName = (chapterId?: string, subjectId?: string) => {
+    if (!session.selectedClass || !subjectId || !chapterId) return undefined
+    return classes.find(c => c.id === session.selectedClass)?.subjects.find(s => s.id === subjectId)?.chapters.find(ch => ch.id === chapterId)?.name
+  }
+
+  // Sidebar width for tutor application  
+  const style = {
+    "--sidebar-width": "20rem",       // 320px for better content
+    "--sidebar-width-icon": "4rem",   // default icon width
   }
 
   return (
-    <SidebarProvider style={sidebarStyle as React.CSSProperties}>
-      <div className="flex h-screen w-full bg-background">
+    <SidebarProvider style={style as React.CSSProperties}>
+      <div className="flex h-screen w-full">
         <AppSidebar 
           classes={classes}
           session={session}
@@ -117,27 +131,25 @@ export function TutorChatApp({ classes }: TutorChatAppProps) {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={handleNewChat}
-                disabled={messages.length === 0}
-                data-testid="button-new-chat"
+                onClick={handleResetChat}
+                data-testid="button-reset-chat"
               >
                 <RotateCcw className="h-4 w-4 mr-2" />
-                New Chat
+                Reset Chat
               </Button>
               <ThemeToggle />
             </div>
           </header>
-
+          
           {/* Main Chat Area */}
-          <main className="flex-1 p-4 min-h-0">
-            <ChatInterface
+          <div className="flex-1 min-h-0">
+            <ChatInterface 
               messages={messages}
               session={session}
               onSendMessage={handleSendMessage}
-              isLoading={isLoading}
-              className="h-full"
+              isLoading={isLoadingMessages || sendMessageMutation.isPending}
             />
-          </main>
+          </div>
         </div>
       </div>
     </SidebarProvider>

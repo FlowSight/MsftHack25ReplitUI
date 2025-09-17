@@ -75,7 +75,7 @@ router.post("/chat/:sessionId/messages", async (req: Request, res: Response) => 
     const aiMessage = await storage.createChatMessage({
       sessionId,
       content: aiResponse,
-      isUser: false,
+      sender: "assistant",
       messageType: mode || "general",
       metadata: messageData.metadata
     });
