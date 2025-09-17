@@ -41,7 +41,9 @@ export function ChatInterface({
   useEffect(() => {
     if (isLoading) {
       setIsTyping(true)
-      const timer = setTimeout(() => setIsTyping(false), 1000)
+    } else {
+      // Clear typing indicator when not loading
+      const timer = setTimeout(() => setIsTyping(false), 500)
       return () => clearTimeout(timer)
     }
   }, [isLoading])

@@ -24,23 +24,17 @@ export function TutorChatApp({ classes }: TutorChatAppProps) {
 
   // Query for chat messages
   const { data: messages = [], isLoading: isLoadingMessages } = useQuery({
-    queryKey: ['/api/chat', sessionId, 'messages'],
+    queryKey: [`/api/chat/${sessionId}/messages`],
     enabled: !!sessionId,
   })
 
   // Mutation for sending messages
   const sendMessageMutation = useMutation({
     mutationFn: async (messageData: any) => {
-      return apiRequest(`/api/chat/${sessionId}/messages`, {
-        method: 'POST',
-        body: JSON.stringify(messageData),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      })
+      return apiRequest('POST', `/api/chat/${sessionId}/messages`, messageData)
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/chat', sessionId, 'messages'] })
+      queryClient.invalidateQueries({ queryKey: [`/api/chat/${sessionId}/messages`] })
     },
   })
 
