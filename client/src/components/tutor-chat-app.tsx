@@ -4,7 +4,7 @@ import { AppSidebar } from "./app-sidebar"
 import { ChatInterface } from "./chat-interface"
 import { ThemeToggle } from "./theme-toggle"
 import { Button } from "@/components/ui/button"
-import { RotateCcw } from "lucide-react"
+import { RotateCcw, Sparkles, Zap } from "lucide-react"
 import type { ChatMessage, ChatSession, AcademicClass, FeatureMode } from "@shared/schema"
 
 interface TutorChatAppProps {
@@ -96,13 +96,19 @@ export function TutorChatApp({ classes }: TutorChatAppProps) {
         
         <div className="flex flex-col flex-1 min-w-0">
           {/* Header */}
-          <header className="flex items-center justify-between p-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+          <header className="flex items-center justify-between p-4 border-b bg-gradient-to-r from-purple-500/5 via-blue-500/5 to-emerald-500/5 backdrop-blur supports-[backdrop-filter]:bg-background/60">
             <div className="flex items-center gap-3">
               <SidebarTrigger data-testid="button-sidebar-toggle" />
-              <div>
-                <h1 className="font-semibold text-lg">Personal Tutor Agent</h1>
-                <p className="text-sm text-muted-foreground">
-                  Your AI-powered learning assistant
+              <div className="relative">
+                <div className="flex items-center gap-2">
+                  <div className="relative">
+                    <Zap className="h-6 w-6 text-yellow-500" />
+                    <Sparkles className="h-3 w-3 text-purple-500 absolute -top-1 -right-1 animate-pulse" />
+                  </div>
+                  <h1 className="font-bold text-xl bg-gradient-to-r from-purple-600 via-blue-600 to-emerald-600 dark:from-purple-400 dark:via-blue-400 dark:to-emerald-400 bg-clip-text text-transparent">Personal Tutor Agent</h1>
+                </div>
+                <p className="text-sm text-muted-foreground ml-8">
+                  Your AI-powered learning buddy! 🚀
                 </p>
               </div>
             </div>

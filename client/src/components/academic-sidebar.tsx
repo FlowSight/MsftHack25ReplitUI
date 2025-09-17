@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { ChevronDown, ChevronRight, GraduationCap, BookOpen, FileText } from "lucide-react"
+import { ChevronDown, ChevronRight, GraduationCap, BookOpen, FileText, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
@@ -71,15 +71,18 @@ export function AcademicSidebar({
 
   return (
     <Card className={cn("h-full", className)}>
-      <CardHeader className="pb-3">
+      <CardHeader className="pb-3 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-t-lg">
         <div className="flex items-center gap-2">
-          <GraduationCap className="h-5 w-5 text-primary" />
-          <h3 className="font-semibold">Academic Content</h3>
+          <div className="relative">
+            <GraduationCap className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+            <Sparkles className="h-3 w-3 text-yellow-500 absolute -top-1 -right-1" />
+          </div>
+          <h3 className="font-semibold bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400 bg-clip-text text-transparent">Academic Content</h3>
         </div>
         
         {session.selectedClass && session.selectedSubject && session.selectedChapter && (
-          <Badge variant="secondary" className="w-fit text-xs">
-            {selectedClass?.name} • {selectedSubject?.name} • {selectedSubject?.chapters.find(c => c.id === session.selectedChapter)?.name}
+          <Badge className="w-fit text-xs bg-gradient-to-r from-emerald-500/20 to-teal-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800">
+            ✅ {selectedClass?.name} • {selectedSubject?.name} • {selectedSubject?.chapters.find(c => c.id === session.selectedChapter)?.name}
           </Badge>
         )}
       </CardHeader>
